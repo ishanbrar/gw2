@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placeholder Image Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .placeholder {
+            margin: 20px 0;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .download-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .download-btn:hover {
+            background: #0056b3;
+        }
+        .size-input {
+            width: 80px;
+            padding: 4px;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Placeholder Image Generator</h1>
+        <p>Generate placeholder images for website development</p>
+        
+        <div class="placeholder">
+            <h3>Hero Background (1920x1080)</h3>
+            <canvas id="hero-bg" width="1920" height="1080"></canvas>
+            <br>
+            <button class="download-btn" onclick="downloadImage('hero-bg', 'hero-bg.jpg')">Download</button>
+        </div>
+        
+        <div class="placeholder">
+            <h3>Gurdwara Exterior (800x600)</h3>
+            <canvas id="gurdwara-exterior" width="800" height="600"></canvas>
+            <br>
+            <button class="download-btn" onclick="downloadImage('gurdwara-exterior', 'gurdwara-exterior.jpg')">Download</button>
+        </div>
+        
+        <div class="placeholder">
+            <h3>Prayer Hall (800x600)</h3>
+            <canvas id="prayer-hall" width="800" height="600"></canvas>
+            <br>
+            <button class="download-btn" onclick="downloadImage('prayer-hall', 'prayer-hall.jpg')">Download</button>
+        </div>
+        
+        <div class="placeholder">
+            <h3>Langar Hall (800x600)</h3>
+            <canvas id="langar-hall" width="800" height="600"></canvas>
+            <br>
+            <button class="download-btn" onclick="downloadImage('langar-hall', 'langar-hall.jpg')">Download</button>
+        </div>
+        
+        <div class="placeholder">
+            <h3>Community Gathering (800x600)</h3>
+            <canvas id="community" width="800" height="600"></canvas>
+            <br>
+            <button class="download-btn" onclick="downloadImage('community', 'community.jpg')">Download</button>
+        </div>
+        
+        <div class="placeholder">
+            <h3>Custom Size</h3>
+            <label>Width: <input type="number" id="custom-width" class="size-input" value="400"></label>
+            <label>Height: <input type="number" id="custom-height" class="size-input" value="300"></label>
+            <button class="download-btn" onclick="generateCustom()">Generate Custom</button>
+            <br>
+            <canvas id="custom" width="400" height="300"></canvas>
+            <br>
+            <button class="download-btn" onclick="downloadImage('custom', 'custom.jpg')">Download Custom</button>
+        </div>
+    </div>
+
+    <script>
+        function generatePlaceholder(canvasId, text, bgColor, textColor) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Text
+            ctx.fillStyle = textColor;
+            ctx.font = `${Math.min(canvas.width, canvas.height) / 10}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+            
+            // Size text
+            ctx.font = `${Math.min(canvas.width, canvas.height) / 20}px Arial`;
+            ctx.fillText(`${canvas.width} × ${canvas.height}`, canvas.width / 2, canvas.height / 2 + 50);
+        }
+        
+        function generateCustom() {
+            const width = parseInt(document.getElementById('custom-width').value);
+            const height = parseInt(document.getElementById('custom-height').value);
+            const canvas = document.getElementById('custom');
+            canvas.width = width;
+            canvas.height = height;
+            generatePlaceholder('custom', 'Custom Size', '#6b7280', '#ffffff');
+        }
+        
+        function downloadImage(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/jpeg', 0.8);
+            link.click();
+        }
+        
+        // Generate all placeholders
+        window.onload = function() {
+            generatePlaceholder('hero-bg', 'Hero Background', '#1f2937', '#f59e0b');
+            generatePlaceholder('gurdwara-exterior', 'Gurdwara Exterior', '#059669', '#ffffff');
+            generatePlaceholder('prayer-hall', 'Prayer Hall', '#7c3aed', '#ffffff');
+            generatePlaceholder('langar-hall', 'Langar Hall', '#dc2626', '#ffffff');
+            generatePlaceholder('community', 'Community', '#0891b2', '#ffffff');
+            generatePlaceholder('custom', 'Custom Size', '#6b7280', '#ffffff');
+        };
+    </script>
+</body>
+</html>
