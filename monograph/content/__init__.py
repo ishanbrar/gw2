@@ -1,0 +1,1 @@
+"""Modular monograph content package."""
